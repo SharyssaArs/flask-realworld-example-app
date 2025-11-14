@@ -1,0 +1,22 @@
+name: SonarCloud Analysis
+
+on:
+  push: # Aciona a análise em todo push
+    branches:
+      - master
+      - refatoracao-sonar
+
+jobs:
+  sonarcloud:
+    name: SonarCloud Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0 # Necessário para o Sonar
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} # Isso assume que o token já foi salvo nos "Secrets" durante o setup inicial
